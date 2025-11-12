@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo Casino — Без реальных ставок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <header class="header">
+    <div class="brand">
+      <span class="logo">🎰</span>
+      <span>DEMO CASINO</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-target="home">Главная</button>
+      <button class="nav-btn" data-target="slots">Слоты</button>
+      <button class="nav-btn" data-target="roulette">Рулетка</button>
+      <button class="nav-btn" data-target="dice">Кости</button>
+      <button class="nav-btn" data-target="about">О сайте</button>
+    </nav>
+    <div class="wallet">
+      <span class="wallet-icon">💰</span>
+      <span>Очки:</span>
+      <strong id="points">0</strong>
+      <button id="dailyBonus" class="chip">+ Ежедневный бонус</button>
+      <button id="resetPoints" class="chip danger">Сброс</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="home" class="view active">
+      <div class="hero card">
+        <div class="hero-content">
+          <h1>Добро пожаловать</h1>
+          <p>Это учебный демо‑казино без реальных денег. Играйте на очки, пробуйте удачу и наслаждайтесь визуальным стилем.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn primary" data-target="slots">Играть в слоты</a>
+            <a href="#" class="btn ghost" data-target="roulette">Крутить рулетку</a>
+            <a href="#" class="btn ghost" data-target="dice">Бросить кости</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="neon-ring"></div>
+          <div class="neon-chip"></div>
+          <div class="neon-dice">🎲</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card mini">
+          <h3>Слоты</h3>
+          <p>Три барабана, совпадения — множители. Красиво и просто.</p>
+          <a href="#" class="link" data-target="slots">Перейти →</a>
+        </div>
+        <div class="card mini">
+          <h3>Рулетка</h3>
+          <p>Ставка на цвет/четность/диапазон. Анимация и сияние.</p>
+          <a href="#" class="link" data-target="roulette">Перейти →</a>
+        </div>
+        <div class="card mini">
+          <h3>Кости</h3>
+          <p>Два кубика, ставка на диапазон суммы. Быстро и ярко.</p>
+          <a href="#" class="link" data-target="dice">Перейти →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="slots" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎰 Слоты</h2>
+          <div class="hint">Совпадение двух — ×2, трёх — ×8</div>
+        </div>
+        <div class="controls">
+          <label class="field">
+            <span>Ставка (очков)</span>
+            <input type="number" id="slotsBet" min="1" step="1" value="10" />
+          </label>
+          <button id="spinSlots" class="btn primary">Крутить</button>
+        </div>
+        <div class="slots-window">
+          <div id="reel1" class="reel">🍒</div>
+          <div id="reel2" class="reel">🍋</div>
+          <div id="reel3" class="reel">⭐</div>
+        </div>
+        <div id="slotsResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="roulette" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎯 Рулетка</h2>
+          <div class="hint">Цвет, четность или диапазон. Выплата 1:1</div>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span>Ставка (очков)</span>
+            <input type="number" id="rouletteBet" min="1" step="1" value="10" />
+          </label>
+
+          <div class="chips">
+            <button class="chip" data-bet="color:red">Красное</button>
+            <button class="chip" data-bet="color:black">Черное</button>
+            <button class="chip" data-bet="parity:even">Четное</button>
+            <button class="chip" data-bet="parity:odd">Нечетное</button>
+            <button class="chip" data-bet="range:low">1–18</button>
+            <button class="chip" data-bet="range:high">19–36</button>
+          </div>
+
+          <button id="spinRoulette" class="btn primary">Крутить</button>
+        </div>
+
+        <div class="roulette-display">
+          <div class="wheel">
+            <div class="wheel-inner" id="wheelInner"></div>
+          </div>
+          <div class="outcome">
+            <div id="rouletteNumber" class="big-num">0</div>
+            <div id="rouletteColor" class="tag">Зеленое</div>
+          </div>
+        </div>
+
+        <div id="rouletteResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="dice" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎲 Кости</h2>
+          <div class="hint">Ставьте на 2–6, 7–9, 10–12</div>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span>Ставка (очков)</span>
+            <input type="number" id="diceBet" min="1" step="1" value="10" />
+          </label>
+
+          <div class="chips">
+            <button class="chip" data-bet="sum:low">Сумма 2–6</button>
+            <button class="chip" data-bet="sum:mid">Сумма 7–9</button>
+            <button class="chip" data-bet="sum:high">Сумма 10–12</button>
+          </div>
+
+          <button id="rollDice" class="btn primary">Бросить</button>
+        </div>
+
+        <div class="dice-display">
+          <div id="dice1" class="die">⚀</div>
+          <div id="dice2" class="die">⚄</div>
+          <div id="diceSum" class="big-num">6</div>
+        </div>
+
+        <div id="diceResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="about" class="view">
+      <div class="card">
+        <h2>О сайте</h2>
+        <p>Это визуально улучшенный демо‑проект: красивые анимации, неоновая тема, интерактивные игры на очки. Здесь нет реальных ставок или денег — всё локально и безопасно.</p>
+        <ul class="list">
+          <li><strong>Учебный:</strong> фронтенд‑логика на чистом JS.</li>
+          <li><strong>Красивый:</strong> тени, свечения и плавные переходы.</li>
+          <li><strong>Адаптивный:</strong> удобно на телефоне и ПК.</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="history card">
+      <h3>История</h3>
+      <ul id="historyList"></ul>
+      <div class="history-actions">
+        <button id="clearHistory" class="btn ghost small">Очистить</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Demo Casino — учебный проект. Нет реальных ставок, денег и выигрышей.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
